@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معمل الكيمياء — كويز الثانوية العامة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070b16; --card:#101a2e; --card2:#0c1526;
+    --line:#1e2c48; --text:#e8eefc; --muted:#8fa3c7;
+    --accent:#39e6b4; --accent2:#4d8bff; --bad:#ff5d73; --good:#39e6b4;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:'Cairo',system-ui,sans-serif; color:var(--text);
+    background:
+      radial-gradient(900px 500px at 80% -10%, #12304a 0%, transparent 60%),
+      radial-gradient(700px 400px at 0% 100%, #1a1440 0%, transparent 55%),
+      var(--bg);
+    min-height:100vh; display:flex; justify-content:center; padding:28px 16px 60px;
+  }
+  .wrap{width:100%; max-width:760px}
+  header{display:flex; align-items:center; gap:14px; margin-bottom:22px}
+  .logo{
+    width:52px;height:52px;border-radius:14px;flex:0 0 auto;
+    background:linear-gradient(145deg,var(--accent),var(--accent2));
+    display:grid;place-items:center;font-size:26px;
+    box-shadow:0 10px 30px rgba(57,230,180,.25);
+  }
+  h1{font-size:clamp(20px,4.4vw,28px);margin:0;font-weight:800;letter-spacing:-.2px}
+  header p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+  .card{
+    background:linear-gradient(180deg,var(--card),var(--card2));
+    border:1px solid var(--line); border-radius:20px; padding:22px;
+    box-shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  .hidden{display:none !important}
+  label{display:block;font-size:13.5px;color:var(--muted);margin-bottom:8px}
+  input[type=text]{
+    width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);
+    background:#0a1120;color:var(--text);font-family:inherit;font-size:16px;outline:none;
+  }
+  input[type=text]:focus{border-color:var(--accent)}
+  button{
+    font-family:inherit;cursor:pointer;border:0;border-radius:12px;
+    padding:14px 20px;font-size:15.5px;font-weight:700;
+  }
+  .primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04121a;width:100%;margin-top:14px}
+  .primary:disabled{opacity:.5;cursor:default}
+  .ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+  .pill{font-size:12.5px;color:var(--muted);background:#0a1120;border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+  .bar{height:8px;background:#0a1120;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+  .bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+  .q{font-size:clamp(17px,3.4vw,21px);font-weight:700;line-height:1.7;margin:18px 0 18px}
+  .opts{display:grid;gap:10px}
+  .opt{
+    text-align:right;background:#0a1120;border:1px solid var(--line);color:var(--text);
+    padding:14px 16px;border-radius:12px;font-size:15.5px;font-weight:600;transition:.15s;
+  }
+  .opt:hover{border-color:var(--accent2);transform:translateY(-1px)}
+  .opt.correct{border-color:var(--good);background:rgba(57,230,180,.12)}
+  .opt.wrong{border-color:var(--bad);background:rgba(255,93,115,.12)}
+  .opt:disabled{cursor:default;transform:none}
+  .fb{margin-top:14px;font-size:14px;color:var(--muted);line-height:1.8;min-height:22px}
+  .score{font-size:44px;font-weight:800;margin:6px 0 4px;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14.5px}
+  th,td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;font-size:12.5px}
+  .rank{color:var(--accent);font-weight:800}
+  footer{margin-top:22px;text-align:center;color:#5d6f92;font-size:12.5px}
+  .err{color:var(--bad);font-size:13.5px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">⚗️</div>
+    <div>
+      <h1>معمل الكيمياء</h1>
+      <p>كويز مراجعة سريع — ثالثة ثانوي علمي · 12 سؤال</p>
+    </div>
+  </header>
+
+  <!-- START -->
+  <section id="start" class="card">
+    <label for="name">اسمك على لوحة المتصدرين</label>
+    <input id="name" type="text" maxlength="40" placeholder="اكتب اسمك هنا" autocomplete="off">
+    <button id="startBtn" class="primary">ابدأ الكويز</button>
+    <div id="startErr" class="err"></div>
+    <div style="margin-top:18px">
+      <div class="row"><strong style="font-size:15px">أعلى النتائج</strong><span class="pill" id="lbCount">—</span></div>
+      <div id="leaderboard"><div class="pill">جاري التحميل…</div></div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="card hidden">
+    <div class="row">
+      <span class="pill" id="progress">سؤال 1 من 12</span>
+      <span class="pill" id="liveScore">0 صح</span>
+    </div>
+    <div class="bar"><i id="barFill"></i></div>
+    <div class="q" id="questionText"></div>
+    <div class="opts" id="options"></div>
+    <div class="fb" id="feedback"></div>
+    <button id="nextBtn" class="primary hidden">السؤال اللي بعده</button>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="card hidden">
+    <div class="pill" id="resultWho">—</div>
+    <div class="score" id="resultScore">0 / 12</div>
+    <div id="resultMsg" style="color:var(--muted);line-height:1.8"></div>
+    <div id="saveState" class="err"></div>
+    <div style="margin-top:18px">
+      <div class="row"><strong style="font-size:15px">لوحة المتصدرين</strong><span class="pill" id="lbCount2">—</span></div>
+      <div id="leaderboard2"><div class="pill">جاري التحميل…</div></div>
+    </div>
+    <button id="againBtn" class="ghost" style="width:100%;margin-top:16px">حاول تاني</button>
+  </section>
+
+  <footer>by Amer Karim · البيانات محفوظة على Supabase</footer>
+</div>
+
+<script>
+const SUPABASE_URL = "https://zshfmqhgfidyzzintogh.supabase.co";
+const SUPABASE_KEY = "sb_publishable_u3izjc8HXcqv0SkJxJ1FXA_T-9UGS51";
+
+function shuffle(arr){ const a = arr.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
+
+const QUESTIONS_RAW = [
+  { q: "ما عدد تأكسد الكروم في ثاني كرومات البوتاسيوم K₂Cr₂O₇؟",
+    o: ["+6", "+3", "+7", "+2"], a: 0,
+    e: "البوتاسيوم +1 والأكسجين −2، وبحساب المجموع يكون الكروم +6." },
+  { q: "حجم مول واحد من أي غاز في الظروف القياسية (STP) يساوي:",
+    o: ["22.4 لتر", "24.5 لتر", "11.2 لتر", "1 لتر"], a: 0,
+    e: "الحجم المولي للغازات عند STP = 22.4 لتر/مول." },
+  { q: "أي العناصر الآتية أعلى سالبية كهربية؟",
+    o: ["الفلور", "الأكسجين", "الكلور", "النيتروجين"], a: 0,
+    e: "الفلور أعلى عنصر في السالبية الكهربية (4.0 على مقياس باولنج)." },
+  { q: "في التفاعل الطارد للحرارة تكون قيمة ΔH:",
+    o: ["سالبة", "موجبة", "صفر", "لا يمكن تحديدها"], a: 0,
+    e: "الطارد للحرارة يفقد طاقة للوسط، فإشارة ΔH سالبة." },
+  { q: "الرقم الهيدروجيني لمحلول HCl تركيزه 0.01 مولار هو:",
+    o: ["2", "1", "3", "12"], a: 0,
+    e: "pH = −log(0.01) = 2." },
+  { q: "عند الانتقال من أعلى لأسفل في مجموعة واحدة بالجدول الدوري، نصف قطر الذرة:",
+    o: ["يزداد", "يقل", "يبقى ثابتًا", "يزداد ثم يقل"], a: 0,
+    e: "زيادة عدد مستويات الطاقة تجعل نصف القطر يزداد لأسفل المجموعة." },
+  { q: "الصيغة العامة للألكينات هي:",
+    o: ["CₙH₂ₙ", "CₙH₂ₙ₊₂", "CₙH₂ₙ₋₂", "CₙHₙ"], a: 0,
+    e: "الألكينات بها رابطة مزدوجة واحدة، فالصيغة CₙH₂ₙ." },
+  { q: "عدد مولات 8 جرام من الهيليوم (He = 4) يساوي:",
+    o: ["2 مول", "1 مول", "4 مول", "0.5 مول"], a: 0,
+    e: "عدد المولات = الكتلة ÷ الكتلة المولية = 8 ÷ 4 = 2." },
+  { q: "أي الأيونات يعطي راسبًا أصفر عند إضافة يوديد البوتاسيوم؟",
+    o: ["Pb²⁺", "Na⁺", "Ca²⁺", "K⁺"], a: 0,
+    e: "يوديد الرصاص PbI₂ راسب أصفر مميز." },
+  { q: "في الخلية الجلفانية، القطب الذي تحدث عنده الأكسدة هو:",
+    o: ["الأنود", "الكاثود", "القطب القياسي", "قطب الهيدروجين"], a: 0,
+    e: "الأكسدة تحدث عند الأنود (القطب السالب في الخلية الجلفانية)." },
+  { q: "دور العامل الحفاز في التفاعل الكيميائي هو:",
+    o: ["زيادة سرعة التفاعل دون أن يُستهلك", "زيادة كمية النواتج", "تغيير ΔH للتفاعل", "منع التفاعل العكسي"], a: 0,
+    e: "الحفاز يقلل طاقة التنشيط فيزيد السرعة، ويخرج من التفاعل كما دخل." },
+  { q: "تركيز محلول يحتوي على 0.5 مول في 250 مل يساوي:",
+    o: ["2 مولار", "0.5 مولار", "0.125 مولار", "5 مولار"], a: 0,
+    e: "التركيز = المولات ÷ الحجم باللتر = 0.5 ÷ 0.25 = 2 مولار." }
+];
+
+const QUESTIONS = QUESTIONS_RAW.map(item => {
+  const pairs = item.o.map((text, i) => ({text, correct: i === item.a}));
+  const shuffled = shuffle(pairs);
+  return {q: item.q, o: shuffled.map(p => p.text), a: shuffled.findIndex(p => p.correct), e: item.e};
+});
+
+const $ = id => document.getElementById(id);
+let player = "", idx = 0, score = 0, answered = false;
+
+function headers(extra){
+  return Object.assign({
+    "apikey": SUPABASE_KEY,
+    "Authorization": "Bearer " + SUPABASE_KEY,
+    "Content-Type": "application/json"
+  }, extra || {});
+}
+
+async function loadLeaderboard(){
+  const targets = [["leaderboard","lbCount"],["leaderboard2","lbCount2"]];
+  try{
+    const res = await fetch(SUPABASE_URL + "/rest/v1/quiz_scores?select=player,score,total,created_at&order=score.desc,created_at.asc&limit=8", {headers: headers()});
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    const rows = await res.json();
+    targets.forEach(([box,count])=>{
+      const el = $(box); if(!el) return;
+      if(!rows.length){ el.innerHTML = '<div class="pill">لسه مفيش نتائج — كن أول واحد</div>'; }
+      else {
+        el.innerHTML = "<table><thead><tr><th>#</th><th>الاسم</th><th>النتيجة</th></tr></thead><tbody>" +
+          rows.map((r,i)=>`<tr><td class="rank">${i+1}</td><td>${escapeHtml(r.player)}</td><td>${r.score} / ${r.total}</td></tr>`).join("") +
+          "</tbody></table>";
+      }
+    });
+    $("lbCount").textContent = rows.length ? rows.length + " نتيجة" : "فاضي";
+    $("lbCount2").textContent = $("lbCount").textContent;
+  }catch(e){
+    $("leaderboard").innerHTML = '<div class="pill">لوحة المتصدرين مش متاحة دلوقتي</div>';
+    $("lbCount").textContent = "—";
+  }
+}
+
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function renderQuestion(){
+  answered = false;
+  const item = QUESTIONS[idx];
+  $("progress").textContent = `سؤال ${idx+1} من ${QUESTIONS.length}`;
+  $("liveScore").textContent = `${score} صح`;
+  $("barFill").style.width = (idx / QUESTIONS.length * 100) + "%";
+  $("questionText").textContent = item.q;
+  $("feedback").textContent = "";
+  $("nextBtn").classList.add("hidden");
+  const opts = $("options"); opts.innerHTML = "";
+  item.o.forEach((text, i)=>{
+    const b = document.createElement("button");
+    b.className = "opt"; b.textContent = text;
+    b.onclick = ()=>choose(i, b);
+    opts.appendChild(b);
+  });
+}
+
+function choose(i, btn){
+  if(answered) return;
+  answered = true;
+  const item = QUESTIONS[idx];
+  const buttons = [...$("options").children];
+  buttons.forEach(b => b.disabled = true);
+  if(i === item.a){ btn.classList.add("correct"); score++; }
+  else { btn.classList.add("wrong"); buttons[item.a].classList.add("correct"); }
+  $("liveScore").textContent = `${score} صح`;
+  $("feedback").textContent = item.e;
+  $("nextBtn").classList.remove("hidden");
+  $("nextBtn").textContent = (idx === QUESTIONS.length - 1) ? "شوف النتيجة" : "السؤال اللي بعده";
+}
+
+function next(){
+  if(idx === QUESTIONS.length - 1){ finish(); return; }
+  idx++; renderQuestion();
+}
+
+async function finish(){
+  $("barFill").style.width = "100%";
+  $("quiz").classList.add("hidden");
+  $("result").classList.remove("hidden");
+  $("resultWho").textContent = player;
+  $("resultScore").textContent = `${score} / ${QUESTIONS.length}`;
+  const pct = score / QUESTIONS.length;
+  $("resultMsg").textContent =
+    pct === 1 ? "كامل العدد! جاهز للامتحان." :
+    pct >= .75 ? "مستوى قوي — راجع الأسئلة اللي غلطت فيها بس." :
+    pct >= .5 ? "نص الطريق. راجع الفصول اللي خسرت فيها درجات." :
+    "محتاج مراجعة من الأول — ابدأ بقوانين المولات والاتزان.";
+  $("saveState").textContent = "";
+  try{
+    const res = await fetch(SUPABASE_URL + "/rest/v1/quiz_scores", {
+      method: "POST",
+      headers: headers({"Prefer":"return=minimal"}),
+      body: JSON.stringify({player: player, score: score, total: QUESTIONS.length})
+    });
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    $("saveState").textContent = "النتيجة اتحفظت.";
+    $("saveState").style.color = "var(--muted)";
+  }catch(e){
+    $("saveState").textContent = "النتيجة محصلتش تتحفظ (مشكلة نت).";
+    $("saveState").style.color = "var(--bad)";
+  }
+  loadLeaderboard();
+}
+
+function start(){
+  const name = $("name").value.trim();
+  if(name.length < 2){ $("startErr").textContent = "اكتب اسمك الأول (حرفين على الأقل)."; return; }
+  $("startErr").textContent = "";
+  player = name; idx = 0; score = 0;
+  $("start").classList.add("hidden");
+  $("quiz").classList.remove("hidden");
+  renderQuestion();
+}
+
+$("startBtn").onclick = start;
+$("name").addEventListener("keydown", e => { if(e.key === "Enter") start(); });
+$("nextBtn").onclick = next;
+$("againBtn").onclick = ()=>{
+  $("result").classList.add("hidden");
+  $("start").classList.remove("hidden");
+  $("name").value = player;
+  loadLeaderboard();
+};
+loadLeaderboard();
+</script>
+</body>
+</html>

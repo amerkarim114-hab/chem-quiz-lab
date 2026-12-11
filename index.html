@@ -123,7 +123,7 @@
     <button id="againBtn" class="ghost" style="width:100%;margin-top:16px">حاول تاني</button>
   </section>
 
-  <footer>by Amer Karim · البيانات محفوظة على Supabase</footer>
+  <footer>by Amer Karim · حفظ النتائج على الإنترنت متوقف حاليًا</footer>
 </div>
 
 <script>
@@ -206,7 +206,7 @@ async function loadLeaderboard(){
     $("lbCount").textContent = rows.length ? rows.length + " نتيجة" : "فاضي";
     $("lbCount2").textContent = $("lbCount").textContent;
   }catch(e){
-    $("leaderboard").innerHTML = '<div class="pill">لوحة المتصدرين مش متاحة دلوقتي</div>';
+    $("leaderboard").innerHTML = '<div class="pill">لوحة المتصدرين مش متاحة حاليًا — خدمة حفظ النتائج متوقفة.</div>';
     $("lbCount").textContent = "—";
   }
 }
@@ -273,7 +273,7 @@ async function finish(){
     $("saveState").textContent = "النتيجة اتحفظت.";
     $("saveState").style.color = "var(--muted)";
   }catch(e){
-    $("saveState").textContent = "النتيجة محصلتش تتحفظ (مشكلة نت).";
+    $("saveState").textContent = "النتيجة مش هتتحفظ: خدمة حفظ النتائج متوقفة حاليًا. نتيجتك ظاهرة هنا بس.";
     $("saveState").style.color = "var(--bad)";
   }
   loadLeaderboard();
